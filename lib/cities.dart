@@ -1,0 +1,106 @@
+import 'package:latlong2/latlong.dart';
+
+class TravelCity {
+  const TravelCity(this.name, this.province, this.point);
+
+  final String name;
+  final String province;
+  final LatLng point;
+
+  String get label => '$province · $name';
+}
+
+const chinaCities = <TravelCity>[
+  TravelCity('北京', '北京', LatLng(39.9042, 116.4074)),
+  TravelCity('上海', '上海', LatLng(31.2304, 121.4737)),
+  TravelCity('天津', '天津', LatLng(39.0842, 117.2010)),
+  TravelCity('重庆', '重庆', LatLng(29.5630, 106.5516)),
+  TravelCity('广州', '广东', LatLng(23.1291, 113.2644)),
+  TravelCity('深圳', '广东', LatLng(22.5431, 114.0579)),
+  TravelCity('珠海', '广东', LatLng(22.2710, 113.5767)),
+  TravelCity('汕头', '广东', LatLng(23.3541, 116.6819)),
+  TravelCity('佛山', '广东', LatLng(23.0218, 113.1219)),
+  TravelCity('东莞', '广东', LatLng(23.0207, 113.7518)),
+  TravelCity('杭州', '浙江', LatLng(30.2741, 120.1551)),
+  TravelCity('宁波', '浙江', LatLng(29.8683, 121.5440)),
+  TravelCity('温州', '浙江', LatLng(27.9943, 120.6994)),
+  TravelCity('嘉兴', '浙江', LatLng(30.7539, 120.7585)),
+  TravelCity('湖州', '浙江', LatLng(30.8943, 120.0868)),
+  TravelCity('绍兴', '浙江', LatLng(30.0303, 120.5802)),
+  TravelCity('金华', '浙江', LatLng(29.0781, 119.6474)),
+  TravelCity('舟山', '浙江', LatLng(29.9853, 122.2072)),
+  TravelCity('南京', '江苏', LatLng(32.0603, 118.7969)),
+  TravelCity('苏州', '江苏', LatLng(31.2989, 120.5853)),
+  TravelCity('无锡', '江苏', LatLng(31.4912, 120.3119)),
+  TravelCity('扬州', '江苏', LatLng(32.3942, 119.4129)),
+  TravelCity('常州', '江苏', LatLng(31.8107, 119.9741)),
+  TravelCity('徐州', '江苏', LatLng(34.2044, 117.2841)),
+  TravelCity('合肥', '安徽', LatLng(31.8206, 117.2272)),
+  TravelCity('黄山', '安徽', LatLng(29.7147, 118.3376)),
+  TravelCity('福州', '福建', LatLng(26.0745, 119.2965)),
+  TravelCity('厦门', '福建', LatLng(24.4798, 118.0894)),
+  TravelCity('泉州', '福建', LatLng(24.8741, 118.6757)),
+  TravelCity('南昌', '江西', LatLng(28.6829, 115.8582)),
+  TravelCity('景德镇', '江西', LatLng(29.2688, 117.1784)),
+  TravelCity('济南', '山东', LatLng(36.6512, 117.1201)),
+  TravelCity('青岛', '山东', LatLng(36.0671, 120.3826)),
+  TravelCity('烟台', '山东', LatLng(37.4638, 121.4479)),
+  TravelCity('威海', '山东', LatLng(37.5131, 122.1204)),
+  TravelCity('郑州', '河南', LatLng(34.7466, 113.6254)),
+  TravelCity('洛阳', '河南', LatLng(34.6197, 112.4540)),
+  TravelCity('开封', '河南', LatLng(34.7972, 114.3076)),
+  TravelCity('武汉', '湖北', LatLng(30.5928, 114.3055)),
+  TravelCity('宜昌', '湖北', LatLng(30.6919, 111.2865)),
+  TravelCity('恩施', '湖北', LatLng(30.2722, 109.4882)),
+  TravelCity('长沙', '湖南', LatLng(28.2282, 112.9388)),
+  TravelCity('张家界', '湖南', LatLng(29.1171, 110.4792)),
+  TravelCity('衡阳', '湖南', LatLng(26.8932, 112.5719)),
+  TravelCity('南宁', '广西', LatLng(22.8170, 108.3665)),
+  TravelCity('桂林', '广西', LatLng(25.2736, 110.2900)),
+  TravelCity('北海', '广西', LatLng(21.4811, 109.1202)),
+  TravelCity('海口', '海南', LatLng(20.0440, 110.1983)),
+  TravelCity('三亚', '海南', LatLng(18.2528, 109.5119)),
+  TravelCity('成都', '四川', LatLng(30.5728, 104.0668)),
+  TravelCity('绵阳', '四川', LatLng(31.4675, 104.6796)),
+  TravelCity('乐山', '四川', LatLng(29.5521, 103.7656)),
+  TravelCity('阿坝', '四川', LatLng(31.8994, 102.2247)),
+  TravelCity('贵阳', '贵州', LatLng(26.6470, 106.6302)),
+  TravelCity('安顺', '贵州', LatLng(26.2531, 105.9476)),
+  TravelCity('昆明', '云南', LatLng(25.0389, 102.7183)),
+  TravelCity('大理', '云南', LatLng(25.6065, 100.2676)),
+  TravelCity('丽江', '云南', LatLng(26.8721, 100.2299)),
+  TravelCity('西双版纳', '云南', LatLng(22.0000, 100.7979)),
+  TravelCity('拉萨', '西藏', LatLng(29.6520, 91.1721)),
+  TravelCity('西安', '陕西', LatLng(34.3416, 108.9398)),
+  TravelCity('延安', '陕西', LatLng(36.5853, 109.4897)),
+  TravelCity('兰州', '甘肃', LatLng(36.0611, 103.8343)),
+  TravelCity('敦煌', '甘肃', LatLng(40.1421, 94.6619)),
+  TravelCity('西宁', '青海', LatLng(36.6171, 101.7782)),
+  TravelCity('银川', '宁夏', LatLng(38.4872, 106.2309)),
+  TravelCity('乌鲁木齐', '新疆', LatLng(43.8256, 87.6168)),
+  TravelCity('喀什', '新疆', LatLng(39.4704, 75.9898)),
+  TravelCity('伊犁', '新疆', LatLng(43.9169, 81.3241)),
+  TravelCity('哈尔滨', '黑龙江', LatLng(45.8038, 126.5350)),
+  TravelCity('大庆', '黑龙江', LatLng(46.5893, 125.1038)),
+  TravelCity('长春', '吉林', LatLng(43.8171, 125.3235)),
+  TravelCity('吉林市', '吉林', LatLng(43.8379, 126.5496)),
+  TravelCity('沈阳', '辽宁', LatLng(41.8057, 123.4315)),
+  TravelCity('大连', '辽宁', LatLng(38.9140, 121.6147)),
+  TravelCity('丹东', '辽宁', LatLng(40.0000, 124.3545)),
+  TravelCity('石家庄', '河北', LatLng(38.0428, 114.5149)),
+  TravelCity('秦皇岛', '河北', LatLng(39.9354, 119.5996)),
+  TravelCity('承德', '河北', LatLng(40.9515, 117.9634)),
+  TravelCity('太原', '山西', LatLng(37.8706, 112.5489)),
+  TravelCity('大同', '山西', LatLng(40.0768, 113.3001)),
+  TravelCity('呼和浩特', '内蒙古', LatLng(40.8414, 111.7519)),
+  TravelCity('包头', '内蒙古', LatLng(40.6574, 109.8403)),
+  TravelCity('台北', '台湾', LatLng(25.0330, 121.5654)),
+  TravelCity('香港', '香港', LatLng(22.3193, 114.1694)),
+  TravelCity('澳门', '澳门', LatLng(22.1987, 113.5439)),
+];
+
+List<TravelCity> searchCities(String query) {
+  final normalized = query.trim().toLowerCase();
+  if (normalized.isEmpty) return const [];
+  return chinaCities.where((city) => city.name.toLowerCase().contains(normalized) || city.province.toLowerCase().contains(normalized)).take(12).toList();
+}

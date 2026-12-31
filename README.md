@@ -4,21 +4,26 @@
 
 ## 构建
 
-Flutter SDK 和 Android SDK 位于 `.tools/f` 与 `.tools/a`。Gradle 与 Dart 依赖缓存位于 `.cache/gradle` 与 `.cache/pub`，构建材料留在当前项目目录。
+本仓库使用项目内独立的 SDK 副本：Flutter SDK 位于 `.tools\f`，Android SDK 位于 `.tools\a`，不与其他项目共用，也不得指向其它项目（例如语音记账项目）的 `.tools`。Gradle 与 Dart 依赖缓存位于本项目的 `.cache\gradle` 与 `.cache\pub`，构建材料留在当前项目目录。`.tools/`、`.cache/` 与 `android/local.properties` 已被 `.gitignore` 忽略，不随仓库提交。
 
-在 PowerShell 中执行以下构建命令：
+全局 Flutter 配置 `%APPDATA%\.flutter_settings` 不再固定 `android-sdk`（当前为 `{}`）。该配置的优先级高于 `ANDROID_HOME` 与 `ANDROID_SDK_ROOT`，请不要再写入其它项目的 SDK 路径。本仓库的脚本只在当前进程内设置环境变量，不会修改全局配置。
+
+首次构建或 SDK 位置变化后，在仓库根目录运行：
 
 ```powershell
-$env:ANDROID_HOME = "$PWD\.tools\a"
-$env:ANDROID_SDK_ROOT = "$PWD\.tools\a"
-$env:PUB_CACHE = "$PWD\.cache\pub"
-$env:GRADLE_USER_HOME = "$PWD\.cache\gradle"
-& .\.tools\f\bin\flutter.bat pub get
-& .\.tools\f\bin\flutter.bat analyze
-& .\.tools\f\bin\flutter.bat build apk --release
+powershell -ExecutionPolicy Bypass -File tool\setup_local_sdk.ps1
 ```
 
-Gradle Wrapper 使用华为云镜像以适配当前网络环境。APK 输出到 `build\app\outputs\flutter-apk\app-release.apk`。Windows 桌面版可运行 `flutter build windows`。
+脚本会检查 `.tools\f\bin\flutter.bat` 与 `.tools\a` 是否存在，把 `android\local.properties` 中的 `flutter.sdk`、`sdk.dir` 重写为本仓库 `.tools` 的路径（保留其它配置项），再在进程内把 `ANDROID_HOME`、`ANDROID_SDK_ROOT` 指向 `.tools\a`，把 `PUB_CACHE`、`GRADLE_USER_HOME` 指向 `.cache\pub`、`.cache\gradle`，并用项目内 Flutter 执行 `flutter pub get`。脚本可重复运行。
+
+日常 Flutter 命令请使用仓库内的包装脚本，它在当前进程设置上述环境变量后把参数原样转发给 `.tools\f\bin\flutter.bat`：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tool\flutter.ps1 analyze
+powershell -ExecutionPolicy Bypass -File tool\flutter.ps1 build apk --release
+```
+
+Gradle Wrapper 使用华为云镜像以适配当前网络环境。APK 输出到 `build\app\outputs\flutter-apk\app-release.apk`。Windows 桌面版可运行 `powershell -ExecutionPolicy Bypass -File tool\flutter.ps1 build windows`。
 
 ## 功能
 
